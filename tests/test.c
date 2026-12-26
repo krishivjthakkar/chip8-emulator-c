@@ -9,6 +9,9 @@ void test_index_register(void);
 void test_clear_screen(void);
 void test_draw(void);
 void test_collision(void);
+void test_load_rom(void);
+void test_missing_rom(void);
+void test_oversized_rom(void);
 
 int main(void) { 
 
@@ -19,6 +22,9 @@ int main(void) {
     test_clear_screen();
     test_draw();
     test_collision();
+    test_load_rom();
+    test_missing_rom();
+    test_oversized_rom();
     
     return 0;
 }
@@ -166,4 +172,44 @@ void test_collision(void) {
 
     puts("Collision test passed!");
 
+}
+
+void test_load_rom(void) {
+    Chip8 cpu = {0};
+    cpu.pc = 0x200;
+
+    bool loaded = load_rom(&cpu, "test.ch8");
+    assert(loaded);
+
+    assert(cpu.memory[0x200] == 0x61);
+    assert(cpu.memory[0x201] == 0x0A);
+    assert(cpu.memory[0x202] == 0x71);
+    assert(cpu.memory[0x203] == 0x05);
+
+    step(&cpu);
+    step(&cpu);
+
+    assert(cpu.V[1] == 15);
+    assert(cpu.pc == 0x204);
+
+    puts("ROM loading test passed!");
+}
+
+void test_missing_rom(void) {
+    Chip8 cpu = {0};
+    cpu.pc = 0x200;
+
+    bool loaded = load_rom(&cpu, "nonexistent.ch8");
+    assert(!loaded);
+    puts("Missing ROM loading test passed!");
+}
+
+void test_oversized_rom(void) {
+    Chip8 cpu = {0};
+    cpu.pc = 0x200;
+
+    bool loaded = load_rom(&cpu, "oversized.ch8");
+    assert(!loaded);
+
+    puts("Oversized ROM loading test passed!");
 }

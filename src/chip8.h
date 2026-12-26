@@ -2,6 +2,7 @@
 #define CHIP8_H
 
 #include <stdint.h>
+#include <stdbool.h>
 
 typedef struct
 {
@@ -13,5 +14,6 @@ typedef struct
 } Chip8;
 
 void step(Chip8 *cpu);
+bool load_rom(Chip8 *cpu, const char *filename);
 
 #endif

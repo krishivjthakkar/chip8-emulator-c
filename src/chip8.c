@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <assert.h>
 #include <string.h>
+#include <stdbool.h>
 
 
 void step(Chip8 *cpu)
@@ -99,4 +100,33 @@ void step(Chip8 *cpu)
         fprintf(stderr, "Unknown opcode: 0x%04X\n", (unsigned)opcode);
         exit(1);
     }
+}
+
+bool load_rom(Chip8 *cpu, const char *filename) {
+
+    FILE *rom = fopen(filename, "rb");
+    if (!rom) return false;
+
+    if (fseek(rom, 0, SEEK_END) != 0) {
+        fclose(rom);
+        return false;
+    }
+    long size = ftell(rom);
+
+    if (size < 0 || (size_t)size > sizeof(cpu->memory) - 0x200) {
+        fclose(rom);
+        return false;
+    }
+
+
+    if (fseek(rom, 0, SEEK_SET) != 0) {
+        fclose(rom);
+        return false;
+    }
+
+    size_t bytes_read = fread(&cpu->memory[0x200], 1, (size_t)size, rom);
+
+    if (fclose(rom) == EOF) return false;
+
+    return bytes_read == (size_t)size;
 }
