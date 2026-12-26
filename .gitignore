@@ -1,6 +1,8 @@
 
 # Compiled executable
 /chip8
+/test
+/test_chip8
 
 # Build files
 *.o
