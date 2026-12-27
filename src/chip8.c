@@ -5,6 +5,10 @@
 #include <string.h>
 #include <stdbool.h>
 
+void init_chip8(Chip8 *cpu) {
+    *cpu = (Chip8){0};
+    cpu->pc = 0x200;
+}
 
 void step(Chip8 *cpu)
 {

@@ -31,8 +31,8 @@ int main(void) {
 
 void test_jump(void) {
     
-    Chip8 cpu = {0};
-    cpu.pc = 0x200;
+    Chip8 cpu;
+    init_chip8(&cpu);
 
     // A tiny program stored directly in memory
     cpu.memory[0x200] = 0x12;
@@ -48,8 +48,8 @@ void test_jump(void) {
 }
 
 void test_register_load(void) {
-    Chip8 cpu = {0};
-    cpu.pc = 0x200;
+    Chip8 cpu;
+    init_chip8(&cpu);
 
     // A tiny program stored directly in memory
     cpu.memory[0x200] = 0x61;
@@ -64,8 +64,8 @@ void test_register_load(void) {
 }
 
 void test_addition(void) {
-    Chip8 cpu = {0};
-    cpu.pc = 0x200;
+    Chip8 cpu;
+    init_chip8(&cpu);
 
     // A tiny program stored directly in memory
     cpu.memory[0x200] = 0x61;
@@ -85,8 +85,8 @@ void test_addition(void) {
 
 }
 void test_index_register(void) {
-    Chip8 cpu = {0};
-    cpu.pc = 0x200;
+    Chip8 cpu;
+    init_chip8(&cpu);
 
     // Continue tiny program to test the I register
     cpu.memory[0x200] = 0xA2;
@@ -101,8 +101,8 @@ void test_index_register(void) {
 
 }
 void test_clear_screen(void) {
-    Chip8 cpu = {0};
-    cpu.pc = 0x200;
+    Chip8 cpu;
+    init_chip8(&cpu);
 
     // Clear screen test
     cpu.display[0][0] = 1;
@@ -118,8 +118,8 @@ void test_clear_screen(void) {
     puts("Clear-screen test passed!");
 }
 void test_draw(void) {
-    Chip8 cpu = {0};
-    cpu.pc = 0x200;
+    Chip8 cpu;
+    init_chip8(&cpu);
 
     // Drawing test
     cpu.I = 0x300;
@@ -146,8 +146,8 @@ void test_draw(void) {
 
 }
 void test_collision(void) {
-    Chip8 cpu = {0};
-    cpu.pc = 0x200;
+    Chip8 cpu;
+    init_chip8(&cpu);
 
     // Drawing test
     cpu.I = 0x300;
@@ -175,8 +175,8 @@ void test_collision(void) {
 }
 
 void test_load_rom(void) {
-    Chip8 cpu = {0};
-    cpu.pc = 0x200;
+    Chip8 cpu;
+    init_chip8(&cpu);
 
     bool loaded = load_rom(&cpu, "test.ch8");
     assert(loaded);
@@ -196,8 +196,8 @@ void test_load_rom(void) {
 }
 
 void test_missing_rom(void) {
-    Chip8 cpu = {0};
-    cpu.pc = 0x200;
+    Chip8 cpu;
+    init_chip8(&cpu);
 
     bool loaded = load_rom(&cpu, "nonexistent.ch8");
     assert(!loaded);
@@ -205,8 +205,8 @@ void test_missing_rom(void) {
 }
 
 void test_oversized_rom(void) {
-    Chip8 cpu = {0};
-    cpu.pc = 0x200;
+    Chip8 cpu;
+    init_chip8(&cpu);
 
     bool loaded = load_rom(&cpu, "oversized.ch8");
     assert(!loaded);
